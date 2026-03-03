@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SamvaadAI – Bridging Citizens with Government Policies</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER / NAVBAR ═══════════════ -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <div class="logo" onclick="scrollToTop()">
+      <div class="logo-icon">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="url(#logoGrad)"/>
+          <path d="M18 22 Q30 14 42 22 L42 34 Q30 42 18 34 Z" fill="white" opacity="0.9"/>
+          <circle cx="24" cy="28" r="2.5" fill="#FF6B35"/>
+          <circle cx="30" cy="28" r="2.5" fill="#FF6B35"/>
+          <circle cx="36" cy="28" r="2.5" fill="#FF6B35"/>
+          <path d="M24 38 L30 34 L36 38" stroke="white" stroke-width="2" fill="none"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="60" y2="60">
+              <stop offset="0%" stop-color="#FF6B35"/>
+              <stop offset="50%" stop-color="#C84B9E"/>
+              <stop offset="100%" stop-color="#4A00E0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main" data-key="brandName">Samvaad<span class="logo-ai">AI</span></span>
+        <span class="logo-tagline" data-key="brandTagline">Citizen • AI • Empowerment</span>
+      </div>
+    </div>
+
+    <!-- NAV RIGHT -->
+    <div class="nav-right">
+
+      <!-- LANGUAGE SELECTOR -->
+      <div class="nav-dropdown lang-dropdown">
+        <button class="nav-btn lang-btn" onclick="toggleDropdown('langMenu')">
+          <i class="fas fa-globe"></i>
+          <span id="currentLang">English</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="dropdown-menu" id="langMenu">
+          <div class="dropdown-header">🌏 Select Language</div>
+          <div class="lang-option active" onclick="setLanguage('en','English')">🇬🇧 English</div>
+          <div class="lang-option" onclick="setLanguage('hi','हिंदी')">🇮🇳 हिंदी</div>
+          <div class="lang-option" onclick="setLanguage('kn','ಕನ್ನಡ')">🏔️ ಕನ್ನಡ</div>
+          <div class="lang-option" onclick="setLanguage('te','తెలుగు')">🌿 తెలుగు</div>
+          <div class="lang-option" onclick="setLanguage('ta','தமிழ்')">🌺 தமிழ்</div>
+          <div class="lang-option" onclick="setLanguage('bn','বাংলা')">🐯 বাংলা</div>
+          <div class="lang-option" onclick="setLanguage('mr','मराठी')">🦚 मराठी</div>
+          <div class="lang-option" onclick="setLanguage('gu','ગુજરાતી')">🌻 ગુજરાતી</div>
+          <div class="lang-option" onclick="setLanguage('pa','ਪੰਜਾਬੀ')">🌾 ਪੰਜਾਬੀ</div>
+          <div class="lang-option" onclick="setLanguage('ml','മലയാളം')">🌴 മലയാളം</div>
+          <div class="lang-option" onclick="setLanguage('or','ଓଡ଼ିଆ')">🐘 ଓଡ଼ିଆ</div>
+          <div class="lang-option" onclick="setLanguage('as','অসমীয়া')">🦏 অসমীয়া</div>
+        </div>
+      </div>
+
+      <!-- HELP CENTRE -->
+      <div class="nav-dropdown help-dropdown">
+        <button class="nav-btn help-btn" onclick="toggleDropdown('helpMenu')">
+          <i class="fas fa-headset"></i>
+          <span data-key="helpCentre">Help Centre</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="dropdown-menu" id="helpMenu">
+          <div class="dropdown-header">📞 <span data-key="contactUs">Contact Us</span></div>
+          <div class="help-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <small data-key="emailLabel">Email Support</small>
+              <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a9dadcd9d9c6dbdde9dac8c4dfc8c8cd87c8c0">Contact.SamvaadAi@gmail.com</a></span>
+            </div>
+          </div>
+          <div class="help-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <small data-key="phoneLabel">Toll Free</small>
+              <span>+91-81230-44674</span>
+            </div>
+          </div>
+          <div class="help-item">
+            <i class="fab fa-whatsapp"></i>
+            <div>
+              <small>WhatsApp</small>
+              <span>+91-81230-44674</span>
+            </div>
+          </div>
+          <div class="help-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <small data-key="hoursLabel">Working Hours</small>
+              <span data-key="hoursVal">Mon–Sat, 9AM–6PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO SECTION ═══════════════ -->
+<section class="hero hero-centered" id="home">
+  <div class="hero-bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content hero-content-center">
+    <div class="hero-badge" data-key="heroBadge">🏛️ National Digital Initiative · Government of India</div>
+    <h1 class="hero-title">
+      <span data-key="heroTitle1">Bridging Citizens</span><br/>
+      <span class="gradient-text" data-key="heroTitle2">with Government Policies</span>
+    </h1>
+    <p class="hero-desc" data-key="heroDesc">
+      SamvaadAI is India's first multilingual AI assistant that connects every citizen — students, women, farmers, senior citizens, and rural communities — with the government schemes they deserve. Simply choose your language, share your details, and discover the benefits you're eligible for.
+    </p>
+    <div class="hero-stats hero-stats-center">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label" data-key="stat1">Government Schemes</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label" data-key="stat2">Indian Languages</span></div>
+      <div class="stat"><span class="stat-num">28</span><span class="stat-label" data-key="stat4">States Covered</span></div>
+    </div>
+
+    <!-- QR Code — centered below description -->
+    <div class="qr-card-hero">
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://wa.me/918123044674?text=Hello+SamvaadAI&color=4A00E0&bgcolor=ffffff&qzone=1&format=png" alt="WhatsApp QR Code" class="qr-img" loading="lazy"/>
+      </div>
+      <div class="qr-info">
+        <div class="qr-title" data-key="qrTitle">📲 Connect on WhatsApp</div>
+        <p class="qr-sub" data-key="qrScan">Scan QR Code to chat instantly</p>
+        <a class="wa-btn" href="https://wa.me/918123044674?text=Hello+SamvaadAI" target="_blank">
+          <i class="fab fa-whatsapp"></i> <span data-key="clickWhatsApp">Click Here for WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-cta hero-cta-center">
+      <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-play-circle"></i> <span data-key="howItWorks">How It Works</span>
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        <i class="fas fa-info-circle"></i> Learn More
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT SECTION ═══════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-badge" data-key="aboutBadge">About SamvaadAI</div>
+    <h2 class="section-title" data-key="aboutTitle">What is SamvaadAI?</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p data-key="aboutP1">
+          <strong>SamvaadAI</strong> is India's most inclusive AI-powered public service assistant. Built to solve the last-mile gap between citizens and government benefits, it leverages conversational AI, multilingual NLP, and AWS cloud infrastructure to deliver personalized scheme recommendations to every Indian — regardless of language, literacy, or location.
+        </p>
+        <p data-key="aboutP2">
+          Whether you're a student seeking scholarships, a farmer looking for subsidy programs, a woman exploring welfare schemes, or a senior citizen needing pension guidance — SamvaadAI understands your needs in your own language and guides you step by step.
+        </p>
+        <p data-key="aboutP3">
+          Powered by voice and text interaction on WhatsApp, SamvaadAI requires no new app, no technical expertise, and works even in low-bandwidth rural environments. It's not just a chatbot — it's your personal government scheme navigator.
+        </p>
+        <div class="about-features">
+          <div class="feat-chip"><i class="fas fa-microphone"></i> <span data-key="feat1">Voice + Text</span></div>
+          <div class="feat-chip"><i class="fas fa-language"></i> <span data-key="feat2">12 Languages</span></div>
+          <div class="feat-chip"><i class="fab fa-whatsapp"></i> <span data-key="feat3">WhatsApp Native</span></div>
+          <div class="feat-chip"><i class="fas fa-brain"></i> <span data-key="feat4">AI Powered</span></div>
+          <div class="feat-chip"><i class="fas fa-shield-alt"></i> <span data-key="feat5">Verified Data</span></div>
+          <div class="feat-chip"><i class="fas fa-wifi"></i> <span data-key="feat6">Low Bandwidth</span></div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card card-orange">
+          <i class="fas fa-graduation-cap"></i>
+          <h3 data-key="card1Title">Students</h3>
+          <p data-key="card1Desc">Scholarships, career guidance & skill programs</p>
+        </div>
+        <div class="about-card card-blue">
+          <i class="fas fa-tractor"></i>
+          <h3 data-key="card2Title">Farmers</h3>
+          <p data-key="card2Desc">Subsidies, crop insurance & rural development</p>
+        </div>
+        <div class="about-card card-pink">
+          <i class="fas fa-female"></i>
+          <h3 data-key="card3Title">Women</h3>
+          <p data-key="card3Desc">Empowerment, maternity & welfare schemes</p>
+        </div>
+        <div class="about-card card-green">
+          <i class="fas fa-user-friends"></i>
+          <h3 data-key="card4Title">Senior Citizens</h3>
+          <p data-key="card4Desc">Pensions, health schemes & support programs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEME FINDER REMOVED -->
+<section class="finder-section" id="finder" style="display:none!important;padding:0!important;margin:0!important;height:0!important;overflow:hidden!important;">
+  <div class="container">
+    <div class="section-badge" data-key="finderBadge">🔍 Smart Scheme Discovery</div>
+    <h2 class="section-title" data-key="finderTitle">Find Schemes Made For You</h2>
+    <p class="section-sub" data-key="finderSub">Tell us a little about yourself and we'll instantly show you the government schemes you're eligible for.</p>
+
+    <form class="finder-form" onsubmit="findSchemes(event)">
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label data-key="labelName"><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="userName" :placeholder="t('placeholderName')" data-ph="placeholderName" placeholder="Enter your full name" required/>
+        </div>
+        <!-- Age -->
+        <div class="form-group">
+          <label data-key="labelAge"><i class="fas fa-birthday-cake"></i> Age</label>
+          <input type="number" id="userAge" min="1" max="120" data-ph="placeholderAge" placeholder="Enter your age" required/>
+        </div>
+        <!-- Gender -->
+        <div class="form-group">
+          <label data-key="labelGender"><i class="fas fa-venus-mars"></i> Gender</label>
+          <select id="userGender" required>
+            <option value="" data-key="selectGender">-- Select Gender --</option>
+            <option value="male" data-key="male">Male</option>
+            <option value="female" data-key="female">Female</option>
+            <option value="other" data-key="other">Other / Prefer not to say</option>
+          </select>
+        </div>
+        <!-- Education -->
+        <div class="form-group">
+          <label data-key="labelEdu"><i class="fas fa-book"></i> Education Level</label>
+          <select id="userEdu" required>
+            <option value="" data-key="selectEdu">-- Select Education --</option>
+            <option value="no_edu" data-key="edu0">No Formal Education</option>
+            <option value="primary" data-key="edu1">Primary (Class 1–5)</option>
+            <option value="middle" data-key="edu2">Middle School (Class 6–8)</option>
+            <option value="secondary" data-key="edu3">Secondary (Class 9–10)</option>
+            <option value="higher_sec" data-key="edu4">Higher Secondary (Class 11–12)</option>
+            <option value="diploma" data-key="edu5">Diploma / ITI</option>
+            <option value="graduate" data-key="edu6">Graduate (B.A./B.Sc./B.Com etc.)</option>
+            <option value="postgraduate" data-key="edu7">Post Graduate / Above</option>
+          </select>
+        </div>
+        <!-- State -->
+        <div class="form-group">
+          <label data-key="labelState"><i class="fas fa-map-marker-alt"></i> State</label>
+          <select id="userState">
+            <option value="" data-key="selectState">-- Select State --</option>
+            <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+            <option>Chhattisgarh</option><option>Delhi</option><option>Goa</option>
+            <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+            <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+            <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+            <option>Meghalaya</option><option>Odisha</option><option>Punjab</option>
+            <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+            <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
+          </select>
+        </div>
+        <!-- Category -->
+        <div class="form-group">
+          <label data-key="labelCat"><i class="fas fa-users"></i> Social Category</label>
+          <select id="userCat">
+            <option value="" data-key="selectCat">-- Select Category --</option>
+            <option value="general" data-key="catGen">General</option>
+            <option value="obc" data-key="catOBC">OBC</option>
+            <option value="sc" data-key="catSC">SC (Scheduled Caste)</option>
+            <option value="st" data-key="catST">ST (Scheduled Tribe)</option>
+            <option value="minority" data-key="catMin">Minority</option>
+            <option value="pwd" data-key="catPWD">Person with Disability</option>
+            <option value="ews" data-key="catEWS">EWS (Economically Weaker Section)</option>
+          </select>
+        </div>
+        <!-- Occupation -->
+        <div class="form-group">
+          <label data-key="labelOcc"><i class="fas fa-briefcase"></i> Occupation</label>
+          <select id="userOcc">
+            <option value="" data-key="selectOcc">-- Select Occupation --</option>
+            <option value="student" data-key="occStudent">Student</option>
+            <option value="farmer" data-key="occFarmer">Farmer / Agricultural Worker</option>
+            <option value="self_emp" data-key="occSelf">Self-Employed / Business</option>
+            <option value="employed" data-key="occEmp">Salaried / Government Employee</option>
+            <option value="homemaker" data-key="occHome">Homemaker</option>
+            <option value="unemployed" data-key="occUnemp">Unemployed / Job Seeker</option>
+            <option value="artisan" data-key="occArt">Artisan / Craftsman</option>
+            <option value="labourer" data-key="occLab">Daily Wage Worker / Labourer</option>
+          </select>
+        </div>
+        <!-- Annual Income -->
+        <div class="form-group">
+          <label data-key="labelIncome"><i class="fas fa-rupee-sign"></i> Annual Family Income</label>
+          <select id="userIncome">
+            <option value="" data-key="selectIncome">-- Select Income Range --</option>
+            <option value="below1" data-key="inc1">Below ₹1 Lakh</option>
+            <option value="1to2.5" data-key="inc2">₹1 – ₹2.5 Lakh</option>
+            <option value="2.5to5" data-key="inc3">₹2.5 – ₹5 Lakh</option>
+            <option value="5to8" data-key="inc4">₹5 – ₹8 Lakh</option>
+            <option value="above8" data-key="inc5">Above ₹8 Lakh</option>
+          </select>
+        </div>
+      </div>
+      <!-- Scheme Categories -->
+      <div class="scheme-cats">
+        <label class="cats-label" data-key="labelScheme"><i class="fas fa-tag"></i> Scheme Categories Interested In</label>
+        <div class="cats-grid">
+          <label class="cat-check"><input type="checkbox" value="education"/> <i class="fas fa-graduation-cap"></i> <span data-key="schEdu">Education & Scholarships</span></label>
+          <label class="cat-check"><input type="checkbox" value="farmer"/> <i class="fas fa-tractor"></i> <span data-key="schFarm">Farmer & Agriculture</span></label>
+          <label class="cat-check"><input type="checkbox" value="women"/> <i class="fas fa-female"></i> <span data-key="schWomen">Women & Child Development</span></label>
+          <label class="cat-check"><input type="checkbox" value="rural"/> <i class="fas fa-home"></i> <span data-key="schRural">Rural Development & Housing</span></label>
+          <label class="cat-check"><input type="checkbox" value="health"/> <i class="fas fa-heartbeat"></i> <span data-key="schHealth">Health & Insurance</span></label>
+          <label class="cat-check"><input type="checkbox" value="skill"/> <i class="fas fa-tools"></i> <span data-key="schSkill">Skill Development & Jobs</span></label>
+          <label class="cat-check"><input type="checkbox" value="pension"/> <i class="fas fa-piggy-bank"></i> <span data-key="schPension">Pension & Senior Citizen</span></label>
+          <label class="cat-check"><input type="checkbox" value="startup"/> <i class="fas fa-rocket"></i> <span data-key="schStartup">Startup & Entrepreneurship</span></label>
+          <label class="cat-check"><input type="checkbox" value="minority"/> <i class="fas fa-star-and-crescent"></i> <span data-key="schMin">Minority Welfare</span></label>
+          <label class="cat-check"><input type="checkbox" value="pwd"/> <i class="fas fa-wheelchair"></i> <span data-key="schPWD">Disability Support</span></label>
+        </div>
+      </div>
+      <button type="submit" class="btn-find">
+        <i class="fas fa-magic"></i> <span data-key="btnFind">Discover My Schemes</span>
+      </button>
+    </form>
+
+    <!-- Results -->
+    <div class="results-area" id="resultsArea" style="display:none;">
+      <div class="results-header">
+        <h3 data-key="resultsTitle">🎉 Schemes Found For You!</h3>
+        <p id="resultsCount"></p>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <a class="wa-share-btn" href="#" id="waShareBtn" target="_blank">
+        <i class="fab fa-whatsapp"></i> <span data-key="shareWA">Share on WhatsApp for Step-by-Step Guidance</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS - FLOWCHART ═══════════════ -->
+<section class="flowchart-section" id="how-it-works">
+  <div class="container">
+    <div class="section-badge" data-key="flowBadge">⚙️ Process Flow</div>
+    <h2 class="section-title light" data-key="flowTitle">How SamvaadAI Works</h2>
+    <p class="section-sub light" data-key="flowSub">Your journey from question to benefit — in 5 simple steps</p>
+
+    <div class="flowchart-horizontal">
+
+      <!-- Step 1 -->
+      <div class="fh-step step-start">
+        <div class="fh-icon"><i class="fas fa-user-circle"></i></div>
+        <div class="fh-num">01</div>
+        <h4 data-key="step1Title">Visit &amp; Choose Language</h4>
+        <p>Open the website or scan the WhatsApp QR · select from 12 Indian languages</p>
+      </div>
+
+      <div class="fh-arrow"><i class="fas fa-arrow-right"></i></div>
+
+      <!-- Step 2 -->
+      <div class="fh-step step-info">
+        <div class="fh-icon"><i class="fas fa-id-card"></i></div>
+        <div class="fh-num">02</div>
+        <h4 data-key="step3Title">Share Your Details</h4>
+        <p>Age, Gender, State, Occupation, Category &amp; Income entered via chat or form</p>
+      </div>
+
+      <div class="fh-arrow"><i class="fas fa-arrow-right"></i></div>
+
+      <!-- Step 3 -->
+      <div class="fh-step step-ai">
+        <div class="fh-icon"><i class="fas fa-brain"></i></div>
+        <div class="fh-num">03</div>
+        <h4 data-key="step5Title">AI Processes &amp; Matches</h4>
+        <p>Amazon Comprehend analyses intent · 500+ schemes matched to your profile</p>
+      </div>
+
+      <div class="fh-arrow"><i class="fas fa-arrow-right"></i></div>
+
+      <!-- Step 4 -->
+      <div class="fh-step step-results">
+        <div class="fh-icon"><i class="fas fa-star"></i></div>
+        <div class="fh-num">04</div>
+        <h4 data-key="step8Title">Results in Your Language</h4>
+        <p>Ranked schemes shown with eligibility details, documents &amp; portal links</p>
+      </div>
+
+      <div class="fh-arrow"><i class="fas fa-arrow-right"></i></div>
+
+      <!-- Step 5 -->
+      <div class="fh-step step-end">
+        <div class="fh-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="fh-num">05</div>
+        <h4 data-key="step10Title">WhatsApp Follow-Up</h4>
+        <p>Continue on WhatsApp for voice queries, step-by-step guidance &amp; live support</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GOVERNMENT PHOTOS / SCHEMES GALLERY ═══════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-badge" data-key="galleryBadge">📸 Government Initiatives</div>
+    <h2 class="section-title" data-key="galleryTitle">Schemes We Cover</h2>
+    <p class="section-sub" data-key="gallerySub">SamvaadAI helps you access these and hundreds more government programs</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-card" style="--accent:#FF6B35;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#FF6B35,#FF9500);">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/NSP_logo.png/200px-NSP_logo.png" alt="NSP Scholarships" onerror="this.style.display='none'"/>
+          <i class="fas fa-graduation-cap gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g1Title">National Scholarship Portal</h4>
+          <p data-key="g1Desc">Post-Matric, Pre-Matric & Merit scholarships for students across India</p>
+          <span class="gallery-tag" data-key="g1Tag">Education</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#00B4D8;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#00B4D8,#0077B6);">
+          <i class="fas fa-tractor gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g2Title">PM Kisan Samman Nidhi</h4>
+          <p data-key="g2Desc">₹6,000/year direct income support to small and marginal farmers</p>
+          <span class="gallery-tag" data-key="g2Tag">Agriculture</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#C77DFF;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#C77DFF,#7B2FBE);">
+          <i class="fas fa-female gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g3Title">Beti Bachao Beti Padhao</h4>
+          <p data-key="g3Desc">Empowering girl children through education, health and welfare</p>
+          <span class="gallery-tag" data-key="g3Tag">Women</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#2ECC71;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#2ECC71,#27AE60);">
+          <i class="fas fa-home gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g4Title">PM Awas Yojana</h4>
+          <p data-key="g4Desc">Affordable housing for urban & rural poor families across India</p>
+          <span class="gallery-tag" data-key="g4Tag">Housing</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#FFD166;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#FFD166,#EF8C3B);">
+          <i class="fas fa-heartbeat gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g5Title">Ayushman Bharat</h4>
+          <p data-key="g5Desc">₹5 Lakh free health cover per family for hospitalisation</p>
+          <span class="gallery-tag" data-key="g5Tag">Health</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#EF233C;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#EF233C,#8D0801);">
+          <i class="fas fa-tools gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g6Title">PM Kaushal Vikas Yojana</h4>
+          <p data-key="g6Desc">Free skill training & certification to make Indian youth job-ready</p>
+          <span class="gallery-tag" data-key="g6Tag">Skill</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#48CAE4;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#48CAE4,#023E8A);">
+          <i class="fas fa-piggy-bank gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g7Title">Atal Pension Yojana</h4>
+          <p data-key="g7Desc">Guaranteed pension scheme for workers in unorganised sectors</p>
+          <span class="gallery-tag" data-key="g7Tag">Pension</span>
+        </div>
+      </div>
+
+      <div class="gallery-card" style="--accent:#F72585;">
+        <div class="gallery-img" style="background:linear-gradient(135deg,#F72585,#7209B7);">
+          <i class="fas fa-rocket gallery-icon"></i>
+        </div>
+        <div class="gallery-info">
+          <h4 data-key="g8Title">Startup India & MUDRA</h4>
+          <p data-key="g8Desc">Loans & support for entrepreneurs and small business owners</p>
+          <span class="gallery-tag" data-key="g8Tag">Startup</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TECHNOLOGY SECTION ═══════════════ -->
+<section class="tech-section" id="tech">
+  <div class="container">
+    <div class="section-badge" data-key="techBadge">☁️ Powered By</div>
+    <h2 class="section-title light" data-key="techTitle">Technology Backbone</h2>
+    <div class="tech-grid">
+      <div class="tech-card"><i class="fab fa-aws"></i><span>AWS Lambda</span></div>
+      <div class="tech-card"><i class="fas fa-comments"></i><span>Amazon Comprehend</span></div>
+      <div class="tech-card"><i class="fas fa-microphone"></i><span>Amazon Transcribe</span></div>
+      <div class="tech-card"><i class="fas fa-volume-up"></i><span>Amazon Polly</span></div>
+      <div class="tech-card"><i class="fab fa-whatsapp"></i><span>WhatsApp Business API</span></div>
+      <div class="tech-card"><i class="fas fa-database"></i><span>DynamoDB / S3</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">SamvaadAI</span>
+      <p data-key="footerDesc">Empowering every Indian citizen with AI-driven access to government benefits.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="https://wa.me/918123044674" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h5 data-key="footerQuick">Quick Links</h5>
+      <a href="#about" data-key="footerAbout">About</a>
+      <a href="#finder" data-key="footerFinder">Find Schemes</a>
+      <a href="#how-it-works" data-key="footerHow">How It Works</a>
+      <a href="#gallery" data-key="footerGallery">Schemes</a>
+    </div>
+    <div class="footer-contact">
+      <h5 data-key="footerContact">Contact</h5>
+      <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d3a0a6a3a3bca1a793a0b2bea5b2b2b7fdb2ba">Contact.SamvaadAi@gmail.com</a></p>
+      <p><i class="fas fa-phone"></i> +91-81230-44674</p>
+      <p><i class="fab fa-whatsapp"></i> +91-81230-44674</p>
+    </div>
+    <div class="footer-disclaimer">
+      <h5 data-key="footerDisc">Disclaimer</h5>
+      <p data-key="footerDiscText">SamvaadAI is an informational AI assistant. Always verify scheme details from official government portals before applying. We do not store sensitive personal data.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 SamvaadAI | Team AI Bashers | AWS AI for Bharat Hackathon</p>
+  </div>
+</footer>
+
+<!-- ═══════════════ FLOATING HELP BUTTON ═══════════════ -->
+<div class="fab-container">
+  <a class="fab-btn" href="https://wa.me/918123044674?text=Hello+SamvaadAI" target="_blank" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="fab-badge" style="background:#25D366;">!</span>
+  </a>
+  <div class="fab-label">Chat with us on WhatsApp</div>
+</div>
+
+<!-- HELP CHAT POPUP -->
+<div class="help-chat" id="helpChat" style="display:none;">
+  <div class="hc-header">
+    <div class="hc-title"><i class="fas fa-headset"></i> <span data-key="hcTitle">SamvaadAI Support</span></div>
+    <button onclick="toggleHelpChat()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="hc-body">
+    <div class="hc-msg bot">🙏 <span data-key="hcMsg1">Hello! I am your SamvaadAI assistant. How can I help you today?</span></div>
+    <div class="hc-options">
+      <button class="hc-opt" data-key="hcOpt1">Find Government Schemes</button>
+      <button class="hc-opt" data-key="hcOpt2">Application Help</button>
+      <button class="hc-opt" data-key="hcOpt3">Technical Support</button>
+      <button class="hc-opt" data-key="hcOpt4">Talk to Human Agent</button>
+    </div>
+  
+  </div>
+  <div class="hc-footer">
+    <input type="text" data-ph="hcInputPh" placeholder="Type your message…"/>
+    <button><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="scripts.js"></script>
+</body>
+</html>
